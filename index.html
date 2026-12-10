@@ -199,6 +199,36 @@
   .odb-no.active{background:var(--pass-bg); border-color:var(--pass); color:var(--ink-soft);}
 
   .brand-card{width:100%; border-radius:14px; display:block; margin-bottom:12px;}
+
+  .prop-tabs{display:flex; gap:6px; background:var(--cream); border:1px solid var(--line); border-radius:12px; padding:4px;}
+  .prop-tabs button{flex:1; border:none; background:transparent; color:var(--ink-soft); padding:11px 8px; border-radius:9px; font-size:13px; font-weight:700; cursor:pointer; transition:.15s; display:flex; align-items:center; justify-content:center; gap:6px;}
+  .prop-tabs button.active{background:var(--navy); color:#fff;}
+  .prop-tabs button.locked{color:var(--ink-faint); cursor:pointer;}
+  .prop-tab-hint{font-size:12px; color:var(--ink-faint); text-align:center; margin-top:-4px; line-height:1.45;}
+  .tour-prop-head h2{font-size:18px; margin:0 0 2px;}
+  .tour-prop-body{display:flex; flex-direction:column; gap:14px;}
+  .how-btn{margin-top:10px; background:rgba(255,255,255,0.12); color:#fff; border:1px solid rgba(255,255,255,0.35); border-radius:999px; padding:6px 14px; font-size:12px; font-weight:600; cursor:pointer;}
+  .how-btn:focus-visible{outline:2px solid #fff; outline-offset:2px;}
+  .wt-backdrop{position:fixed; inset:0; background:rgba(12,24,34,0.62); z-index:50; display:flex; align-items:center; justify-content:center; padding:18px;}
+  .wt-card{position:relative; width:100%; max-width:400px; background:var(--paper); color:var(--ink); border-radius:18px; box-shadow:0 18px 60px rgba(0,0,0,.35); padding:26px 22px 20px; display:flex; flex-direction:column; gap:14px; max-height:92vh; overflow-y:auto;}
+  .wt-close{position:absolute; top:10px; right:10px; width:34px; height:34px; border-radius:50%; border:none; background:var(--cream); color:var(--ink-soft); font-size:18px; line-height:1; cursor:pointer;}
+  .wt-step{font-size:11px; text-transform:uppercase; letter-spacing:.07em; color:var(--ink-faint); font-weight:700;}
+  .wt-card h2{font-size:20px; margin:0; line-height:1.25; padding-right:30px;}
+  .wt-card p{font-size:14.5px; line-height:1.55; margin:0; color:var(--ink-soft);}
+  .wt-art{background:var(--cream); border:1px solid var(--line); border-radius:12px; padding:14px; display:flex; flex-direction:column; gap:8px; font-size:12.5px;}
+  .wt-art .row{display:flex; align-items:center; gap:8px;}
+  .wt-pill{border:1.5px solid var(--line); background:var(--paper); border-radius:8px; padding:7px 10px; font-weight:700; font-size:12px; color:var(--ink);}
+  .wt-pill.good{background:var(--good-bg); border-color:var(--good); color:var(--good);}
+  .wt-pill.navy{background:var(--navy); border-color:var(--navy); color:#fff;}
+  .wt-pill.dim{color:var(--ink-faint);}
+  .wt-dots{display:flex; gap:6px; justify-content:center;}
+  .wt-dots span{width:7px; height:7px; border-radius:50%; background:var(--line);}
+  .wt-dots span.on{background:var(--navy);}
+  .wt-actions{display:flex; gap:10px; align-items:center;}
+  .wt-actions .wt-primary{flex:1; background:var(--navy); color:#fff; border:none; border-radius:12px; padding:13px 10px; font-size:14.5px; font-weight:700; cursor:pointer;}
+  .wt-actions .wt-secondary{flex:1; background:var(--paper); color:var(--ink); border:1.5px solid var(--line); border-radius:12px; padding:13px 10px; font-size:14px; font-weight:700; cursor:pointer;}
+  .wt-back{background:none; border:none; color:var(--ink-soft); font-size:13px; font-weight:600; cursor:pointer; padding:8px 4px;}
+  .wt-skip{background:none; border:none; color:var(--ink-faint); font-size:12.5px; font-weight:600; cursor:pointer; text-decoration:underline; text-underline-offset:2px; align-self:center;}
 </style>
 </head>
 <body>
@@ -295,6 +325,20 @@
 
   var STRINGS = {
     en: {
+      howBtn:"How this works",
+      propTabReview:"1. Review", propTabTour:"2. Tour",
+      tourLockedHint:"The Tour tab opens once you tap \"Still want to see it\" on this home.",
+      tourTabIntro:"Use this while you walk through the home. Tap a number for each line, add notes, and tell us if you'd want to make an offer.",
+      wtClose:"Close", wtNext:"Next", wtBack:"Back", wtDone:"Got it", wtSkip:"Skip",
+      wtBackTitle:"Welcome back, {name}", wtBackBody:"Want a quick refresher on how the hub works, or are you all set?",
+      wtShowAgain:"Show me again", wtAllSet:"I'm all set",
+      wtStep:"Step {n} of {total}",
+      wt:[
+        {t:"Welcome to your home hub", b:"This is where you look over the homes we picked for you and tell us what you think. It takes about a minute to learn.", art:"welcome"},
+        {t:"Look it over", b:"Open the documents, check the location on the map, and read the notes. Slide the bars when you've done each one so we know where you are.", art:"review"},
+        {t:"Tell us if you want to see it", b:"Tap \"Still want to see it\" for the homes you'd like to tour, or \"Pass\" if it's not for you. Passed homes disappear, no hard feelings. Have a question? Ask it right on that home.", art:"decide"},
+        {t:"Rate it as you walk through", b:"Homes you want to see unlock a Tour tab. On tour day, open it and rate the home from 1 to 5, add notes, and tell us if you'd want to make an offer. We see it right away.", art:"tour"}
+      ],
       eyebrow:"Your Home Search", title:"Property Review", preparedFor:"Prepared for {name}",
       modeReview:"Property Review", modeTour:"Tour Day",
       passedChip:"Passed", clearedNote:"You don't need to carry around photos or documents for a home you passed on.",
@@ -352,6 +396,20 @@
       scaleLegend:[["1","Poor"],["2","Below avg."],["3","Average"],["4","Good"],["5","Exceptional"]]
     },
     es: {
+      howBtn:"Cómo funciona",
+      propTabReview:"1. Revisar", propTabTour:"2. Recorrido",
+      tourLockedHint:"La pestaña de Recorrido se abre cuando toques \"Sigue interesándome\" en esta casa.",
+      tourTabIntro:"Úsala mientras recorres la casa. Toca un número en cada línea, agrega notas y dinos si querrías hacer una oferta.",
+      wtClose:"Cerrar", wtNext:"Siguiente", wtBack:"Atrás", wtDone:"Entendido", wtSkip:"Saltar",
+      wtBackTitle:"Bienvenido de nuevo, {name}", wtBackBody:"¿Quieres un repaso rápido de cómo funciona el portal, o ya estás listo?",
+      wtShowAgain:"Muéstrame otra vez", wtAllSet:"Ya estoy listo",
+      wtStep:"Paso {n} de {total}",
+      wt:[
+        {t:"Bienvenido a tu portal de casas", b:"Aquí revisas las casas que escogimos para ti y nos dices lo que piensas. Toma como un minuto aprenderlo.", art:"welcome"},
+        {t:"Revísala", b:"Abre los documentos, mira la ubicación en el mapa y lee las notas. Desliza las barras cuando termines cada una para que sepamos en qué vas.", art:"review"},
+        {t:"Dinos si quieres verla", b:"Toca \"Sigue interesándome\" en las casas que quieres recorrer, o \"Descartar\" si no es para ti. Las casas descartadas desaparecen, sin problema. ¿Tienes una pregunta? Hazla directamente en esa casa.", art:"decide"},
+        {t:"Califícala mientras la recorres", b:"Las casas que quieres ver abren una pestaña de Recorrido. El día del recorrido, ábrela y califica la casa del 1 al 5, agrega notas y dinos si querrías ofertar. Lo vemos al instante.", art:"tour"}
+      ],
       eyebrow:"Tu Búsqueda de Casa", title:"Revisión de Propiedades", preparedFor:"Preparado para {name}",
       modeReview:"Revisión de Propiedades", modeTour:"Día del Recorrido",
       passedChip:"Descartada", clearedNote:"No necesitas cargar con fotos ni documentos de una casa que ya descartaste.",
@@ -580,10 +638,33 @@
     var total = visible.length;
     var decided = visible.filter(function(x){ return x.status!=="pending"; }).length;
     var passed = p.status === 'passed';
+    var unlocked = p.status === 'interested';
+    if (!unlocked) STATE.propTab = 'review';
+    var onTour = (STATE.propTab === 'tour') && unlocked;
+
+    if (onTour){
+      root.innerHTML =
+        '<div class="tabs" id="tabs"></div>' +
+        '<main>' +
+          '<div id="propTabs"></div>' +
+          '<div class="tour-prop-head"><h2>'+p.address+'</h2><div class="addr-sub">'+p.cityLine+' &middot; '+money(p.price)+'</div></div>' +
+          '<div class="tour-prop-body" id="tourBody"></div>' +
+        '</main>' +
+        '<footer><img class="brand-card" src="contact_card.jpg" alt="Francisco and Maria Rodriguez contact card"><div class="contact">'+tr('tourContact')+'</div></footer>';
+      var intro = document.createElement('div');
+      intro.className = 'prop-tab-hint';
+      intro.textContent = tr('tourTabIntro');
+      root.querySelector('#tourBody').appendChild(intro);
+      buildRatingBody(root.querySelector('#tourBody'), p, function(){ render(); });
+      renderPropTabs(root.querySelector('#propTabs'), p, unlocked);
+      renderTabs(root.querySelector('#tabs'));
+      return;
+    }
 
     root.innerHTML =
       '<div class="tabs" id="tabs"></div>' +
       '<main>' +
+      '<div id="propTabs"></div>' +
       (passed ?
         '<div class="passed-card">' +
           '<span class="status-chip passed">'+tr('passedChip')+'</span>' +
@@ -701,6 +782,26 @@
 
     renderQuestionArea(root.querySelector('#questionArea'), p);
     renderTabs(root.querySelector('#tabs'));
+    renderPropTabs(root.querySelector('#propTabs'), p, unlocked);
+  }
+
+  function renderPropTabs(el, p, unlocked){
+    if (p.status === 'passed'){ el.style.display = 'none'; return; }
+    var onTour = (STATE.propTab === 'tour') && unlocked;
+    el.innerHTML =
+      '<div class="prop-tabs">' +
+        '<button type="button" class="'+(!onTour?'active':'')+'" data-t="review">'+tr('propTabReview')+'</button>' +
+        '<button type="button" class="'+(onTour?'active':'')+(unlocked?'':' locked')+'" data-t="tour">'+(unlocked?'':'&#128274; ')+tr('propTabTour')+'</button>' +
+      '</div>' +
+      (unlocked ? '' : '<div class="prop-tab-hint" style="margin-top:8px">'+tr('tourLockedHint')+'</div>');
+    el.querySelectorAll('button').forEach(function(b){
+      b.addEventListener('click', function(){
+        if (b.dataset.t === 'tour' && !unlocked){ showToast(tr('tourLockedHint')); return; }
+        STATE.propTab = b.dataset.t;
+        render();
+        window.scrollTo(0,0);
+      });
+    });
   }
 
   var questionOpen = false;
@@ -782,9 +883,74 @@
       b.className = 'tab' + (realIdx===STATE.current?' current':'');
       var dotClass = p.status!=='pending' ? p.status : (p.question ? 'question' : '');
       b.innerHTML = String(i+1) + (dotClass ? '<span class="dot '+dotClass+'"></span>' : '');
-      b.addEventListener('click', function(){ STATE.current=realIdx; render(); });
+      b.addEventListener('click', function(){ STATE.current=realIdx; questionOpen=false; render(); });
       tabsEl.appendChild(b);
     });
+  }
+
+  function buildRatingBody(inner, p, rerender){
+      var legend = document.createElement('div');
+      legend.className = 'scale-legend';
+      legend.innerHTML = T.scaleLegend.map(function(pair){ return '<div><b>'+pair[0]+'</b>'+pair[1]+'</div>'; }).join('');
+      inner.appendChild(legend);
+
+      T.rankGroups.forEach(function(g){
+        var catEl = document.createElement('div');
+        catEl.className = 'rank-cat';
+        catEl.textContent = g.cat;
+        inner.appendChild(catEl);
+        var group = document.createElement('div');
+        group.className = 'rank-group';
+        g.items.forEach(function(item){
+          var key = item[0], label = item[1];
+          var row = document.createElement('div');
+          row.className = 'rank-row';
+          var span = document.createElement('span');
+          span.className = 'rl';
+          span.textContent = label;
+          row.appendChild(span);
+          row.appendChild(stars(p.feedback.ranks[key]||0, function(val){
+            p.feedback.ranks[key] = val;
+            rerender();
+            saveFeedback(p, false);
+          }));
+          group.appendChild(row);
+        });
+        inner.appendChild(group);
+      });
+
+      var notesLbl = document.createElement('label');
+      notesLbl.className = 'field-label';
+      notesLbl.textContent = tr('notesFromShowing');
+      var notesArea = document.createElement('textarea');
+      notesArea.value = p.feedback.notes;
+      notesArea.placeholder = tr('notesFromShowingPlaceholder');
+      notesArea.addEventListener('change', function(e){
+        p.feedback.notes = e.target.value;
+        saveFeedback(p, true);
+      });
+      inner.appendChild(notesLbl);
+      inner.appendChild(notesArea);
+
+      var offer = document.createElement('div');
+      offer.className = 'offer-decision';
+      offer.innerHTML =
+        '<div class="t">'+tr('offerDecisionLabel')+'</div>' +
+        '<div class="offer-decision-btns">' +
+          '<button type="button" class="odb odb-yes'+(p.feedback.offerDecision==='yes'?' active':'')+'">'+tr('offerDecisionYes')+'</button>' +
+          '<button type="button" class="odb odb-no'+(p.feedback.offerDecision==='no'?' active':'')+'">'+tr('offerDecisionNo')+'</button>' +
+        '</div>';
+      function setOfferDecision(decision){
+        p.feedback.offerDecision = (p.feedback.offerDecision === decision) ? 'undecided' : decision;
+        rerender();
+        postAction('submitSetOfferDecision', { token: STATE.token, propId: p.propId, decision: p.feedback.offerDecision }, function(){
+          showToast(tr('offerDecisionSavedToast'));
+        });
+      }
+      offer.querySelector('.odb-yes').addEventListener('click', function(){ setOfferDecision('yes'); });
+      offer.querySelector('.odb-no').addEventListener('click', function(){ setOfferDecision('no'); });
+      inner.appendChild(offer);
+
   }
 
   function renderTour(root){
@@ -825,71 +991,11 @@
       stop.querySelector('.stop-head').addEventListener('click', function(){ stop.classList.toggle('open'); });
       var inner = stop.querySelector('.stop-body-inner');
 
-      var legend = document.createElement('div');
-      legend.className = 'scale-legend';
-      legend.innerHTML = T.scaleLegend.map(function(pair){ return '<div><b>'+pair[0]+'</b>'+pair[1]+'</div>'; }).join('');
-      inner.appendChild(legend);
-
-      T.rankGroups.forEach(function(g){
-        var catEl = document.createElement('div');
-        catEl.className = 'rank-cat';
-        catEl.textContent = g.cat;
-        inner.appendChild(catEl);
-        var group = document.createElement('div');
-        group.className = 'rank-group';
-        g.items.forEach(function(item){
-          var key = item[0], label = item[1];
-          var row = document.createElement('div');
-          row.className = 'rank-row';
-          var span = document.createElement('span');
-          span.className = 'rl';
-          span.textContent = label;
-          row.appendChild(span);
-          row.appendChild(stars(p.feedback.ranks[key]||0, function(val){
-            p.feedback.ranks[key] = val;
-            var wasOpen = stop.classList.contains('open');
-            renderTour(root);
-            if (wasOpen) root.querySelectorAll('.stop')[idx].classList.add('open');
-            saveFeedback(p, false);
-          }));
-          group.appendChild(row);
-        });
-        inner.appendChild(group);
-      });
-
-      var notesLbl = document.createElement('label');
-      notesLbl.className = 'field-label';
-      notesLbl.textContent = tr('notesFromShowing');
-      var notesArea = document.createElement('textarea');
-      notesArea.value = p.feedback.notes;
-      notesArea.placeholder = tr('notesFromShowingPlaceholder');
-      notesArea.addEventListener('change', function(e){
-        p.feedback.notes = e.target.value;
-        saveFeedback(p, true);
-      });
-      inner.appendChild(notesLbl);
-      inner.appendChild(notesArea);
-
-      var offer = document.createElement('div');
-      offer.className = 'offer-decision';
-      offer.innerHTML =
-        '<div class="t">'+tr('offerDecisionLabel')+'</div>' +
-        '<div class="offer-decision-btns">' +
-          '<button type="button" class="odb odb-yes'+(p.feedback.offerDecision==='yes'?' active':'')+'">'+tr('offerDecisionYes')+'</button>' +
-          '<button type="button" class="odb odb-no'+(p.feedback.offerDecision==='no'?' active':'')+'">'+tr('offerDecisionNo')+'</button>' +
-        '</div>';
-      function setOfferDecision(decision){
-        p.feedback.offerDecision = (p.feedback.offerDecision === decision) ? 'undecided' : decision;
+      buildRatingBody(inner, p, function(){
         var wasOpen = stop.classList.contains('open');
         renderTour(root);
         if (wasOpen) root.querySelectorAll('.stop')[idx].classList.add('open');
-        postAction('submitSetOfferDecision', { token: STATE.token, propId: p.propId, decision: p.feedback.offerDecision }, function(){
-          showToast(tr('offerDecisionSavedToast'));
-        });
-      }
-      offer.querySelector('.odb-yes').addEventListener('click', function(){ setOfferDecision('yes'); });
-      offer.querySelector('.odb-no').addEventListener('click', function(){ setOfferDecision('no'); });
-      inner.appendChild(offer);
+      });
 
       stopsEl.appendChild(stop);
     });
@@ -915,15 +1021,89 @@
           '<button type="button" data-mode="review" class="'+(STATE.mode==='review'?'active':'')+'">'+tr('modeReview')+'</button>' +
           '<button type="button" data-mode="tour" class="'+(STATE.mode==='tour'?'active':'')+'">'+tr('modeTour')+'</button>' +
         '</div>' +
+        '<button type="button" class="how-btn" id="howBtn">'+tr('howBtn')+'</button>' +
         '<div id="adminZone"></div>' +
       '</header>' +
       '<div id="body"></div>';
     app.querySelectorAll('#modeSwitch button').forEach(function(b){
       b.addEventListener('click', function(){ setMode(b.dataset.mode); });
     });
+    document.getElementById('howBtn').addEventListener('click', function(){ openWalkthrough(false); });
     renderAdminZone(document.getElementById('adminZone'));
     var body = document.getElementById('body');
     if (STATE.mode === 'tour') renderTour(body); else renderReview(body);
+  }
+
+
+  // -----------------------------------------------------------------------
+  // First-open walkthrough. Shows on EVERY open of the link (closable any
+  // time). If this browser has opened the hub before, it opens with a
+  // "welcome back" choice: see the cards again, or exit. The header's
+  // "How this works" button always reopens it.
+  // -----------------------------------------------------------------------
+  var WT_KEY = 'hth_seen_' + TOKEN;
+  function wtSeenBefore(){ try { return !!localStorage.getItem(WT_KEY); } catch(e){ return false; } }
+  function wtMarkSeen(){ try { localStorage.setItem(WT_KEY, String(Date.now())); } catch(e){} }
+
+  function wtArt(kind){
+    var lang = STATE.lang === 'es';
+    var yes = lang ? 'Sigue interesándome' : 'Still want to see it';
+    var pass = lang ? 'Descartar' : 'Pass';
+    if (kind === 'welcome') return '<div class="wt-art"><div class="row"><span class="wt-pill navy">1. '+(lang?'Revisar':'Review')+'</span><span class="wt-pill dim">&#128274; 2. '+(lang?'Recorrido':'Tour')+'</span></div><div style="color:var(--ink-faint)">'+(lang?'Dos pasos por casa':'Two steps for every home')+'</div></div>';
+    if (kind === 'review') return '<div class="wt-art"><div class="row">&#128196; <b>'+(lang?'Documentos':'Documents')+'</b></div><div class="row">&#128205; <b>'+(lang?'Ubicación en el mapa':'Location on the map')+'</b></div><div class="row"><span class="wt-pill good" style="flex:1; text-align:center">&#10003; '+(lang?'Documentos revisados':'Documents reviewed')+'</span></div></div>';
+    if (kind === 'decide') return '<div class="wt-art"><div class="row"><span class="wt-pill" style="flex:1; text-align:center">'+pass+'</span><span class="wt-pill good" style="flex:1; text-align:center">'+yes+'</span></div></div>';
+    return '<div class="wt-art"><div class="row"><span class="wt-pill">1. '+(lang?'Revisar':'Review')+'</span><span class="wt-pill navy">2. '+(lang?'Recorrido':'Tour')+'</span></div><div class="row" style="justify-content:space-between"><span>'+(lang?'Ubicación':'Location')+'</span><span>&#9733;&#9733;&#9733;&#9733;&#9734;</span></div><div class="row" style="justify-content:space-between"><span>'+(lang?'Distribución':'Layout')+'</span><span>&#9733;&#9733;&#9733;&#9734;&#9734;</span></div></div>';
+  }
+
+  function openWalkthrough(auto){
+    if (document.getElementById('wtBackdrop')) return;
+    var cards = T.wt;
+    var returning = auto && wtSeenBefore();
+    var i = returning ? -1 : 0;
+    var backdrop = document.createElement('div');
+    backdrop.className = 'wt-backdrop';
+    backdrop.id = 'wtBackdrop';
+    backdrop.setAttribute('role','dialog');
+    backdrop.setAttribute('aria-modal','true');
+    document.body.appendChild(backdrop);
+    wtMarkSeen();
+
+    function close(){
+      if (backdrop.parentNode) backdrop.parentNode.removeChild(backdrop);
+      document.removeEventListener('keydown', onKey);
+    }
+    function onKey(e){ if (e.key === 'Escape') close(); }
+    document.addEventListener('keydown', onKey);
+    backdrop.addEventListener('click', function(e){ if (e.target === backdrop) close(); });
+
+    function paint(){
+      var html = '<div class="wt-card"><button type="button" class="wt-close" aria-label="'+esc(tr('wtClose'))+'">&times;</button>';
+      if (i === -1){
+        var first = (STATE.buyerName||'').split(/\s+|,|&/)[0] || '';
+        html += '<h2>'+esc(tr('wtBackTitle',{name:first}))+'</h2><p>'+esc(tr('wtBackBody'))+'</p>' +
+          '<div class="wt-actions"><button type="button" class="wt-secondary" id="wtAllSet">'+esc(tr('wtAllSet'))+'</button><button type="button" class="wt-primary" id="wtAgain">'+esc(tr('wtShowAgain'))+'</button></div>';
+      } else {
+        var c = cards[i], last = i === cards.length-1;
+        html += '<div class="wt-step">'+esc(tr('wtStep',{n:i+1,total:cards.length}))+'</div>' +
+          '<h2>'+esc(c.t)+'</h2>' + wtArt(c.art) + '<p>'+esc(c.b)+'</p>' +
+          '<div class="wt-dots">'+cards.map(function(_,k){ return '<span class="'+(k===i?'on':'')+'"></span>'; }).join('')+'</div>' +
+          '<div class="wt-actions">' + (i>0 ? '<button type="button" class="wt-back" id="wtBack">'+esc(tr('wtBack'))+'</button>' : '') +
+          '<button type="button" class="wt-primary" id="wtNext">'+esc(last ? tr('wtDone') : tr('wtNext'))+'</button></div>' +
+          (last ? '' : '<button type="button" class="wt-skip" id="wtSkip">'+esc(tr('wtSkip'))+'</button>');
+      }
+      html += '</div>';
+      backdrop.innerHTML = html;
+      var q = function(id){ return backdrop.querySelector(id); };
+      q('.wt-close').addEventListener('click', close);
+      if (q('#wtAllSet')) q('#wtAllSet').addEventListener('click', close);
+      if (q('#wtAgain')) q('#wtAgain').addEventListener('click', function(){ i = 0; paint(); });
+      if (q('#wtBack')) q('#wtBack').addEventListener('click', function(){ i--; paint(); });
+      if (q('#wtSkip')) q('#wtSkip').addEventListener('click', close);
+      if (q('#wtNext')) q('#wtNext').addEventListener('click', function(){ if (i >= cards.length-1) close(); else { i++; paint(); } });
+      var focusEl = q('#wtNext') || q('#wtAgain');
+      if (focusEl) focusEl.focus();
+    }
+    paint();
   }
 
   function renderMessage(msg){
@@ -952,6 +1132,7 @@
     STATE.current = firstVisible ? STATE.properties.indexOf(firstVisible) : 0;
     T = STRINGS[STATE.lang === 'es' ? 'es' : 'en'];
     render();
+    openWalkthrough(true);
   }, function(err){
     console.error('load failed', err);
     renderMessage(tr('notFound'));
