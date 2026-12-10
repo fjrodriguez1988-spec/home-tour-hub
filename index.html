@@ -327,17 +327,17 @@
     en: {
       howBtn:"How this works",
       propTabReview:"1. Review", propTabTour:"2. Tour",
-      tourLockedHint:"The Tour tab opens once you tap \"Still want to see it\" on this home.",
-      tourTabIntro:"Use this while you walk through the home. Tap a number for each line, add notes, and tell us if you'd want to make an offer.",
+      tourLockedHint:"The Tour tab opens after you tap \"Still want to see it\" on this home.",
+      tourTabIntro:"Use this when you visit the home. For each line, tap a number from 1 (poor) to 5 (great). Add notes, and tell us if you want to make an offer.",
       wtClose:"Close", wtNext:"Next", wtBack:"Back", wtDone:"Got it", wtSkip:"Skip",
-      wtBackTitle:"Welcome back, {name}", wtBackBody:"Want a quick refresher on how the hub works, or are you all set?",
+      wtBackTitle:"Welcome back, {name}", wtBackBody:"Want a quick reminder of how this works, or are you all set?",
       wtShowAgain:"Show me again", wtAllSet:"I'm all set",
       wtStep:"Step {n} of {total}",
       wt:[
-        {t:"Welcome to your home hub", b:"This is where you look over the homes we picked for you and tell us what you think. It takes about a minute to learn.", art:"welcome"},
-        {t:"Look it over", b:"Open the documents, check the location on the map, and read the notes. Slide the bars when you've done each one so we know where you are.", art:"review"},
-        {t:"Tell us if you want to see it", b:"Tap \"Still want to see it\" for the homes you'd like to tour, or \"Pass\" if it's not for you. Passed homes disappear, no hard feelings. Have a question? Ask it right on that home.", art:"decide"},
-        {t:"Rate it as you walk through", b:"Homes you want to see unlock a Tour tab. On tour day, open it and rate the home from 1 to 5, add notes, and tell us if you'd want to make an offer. We see it right away.", art:"tour"}
+        {t:"Welcome to your home hub", b:"This is where you look at the homes we picked for you and tell us what you think. It only takes a minute to learn.", art:"welcome"},
+        {t:"Look at the home", b:"Open the documents, see where the home is on the map, and read the notes. When you finish each one, slide the bar so we know.", art:"review"},
+        {t:"Tell us what you think", b:"Tap \"Still want to see it\" if you want to visit the home. Tap \"Pass\" if you do not want it. Homes you pass go away from your list. Got a question about a home? Tap the question button on that home and type it. We will answer you.", art:"decide"},
+        {t:"Grade the home when you visit", b:"When you pick a home, the \"2. Tour\" tab opens for it. On tour day, tap it and give the home a grade from 1 to 5 for each thing on the list. Add notes, and tell us if you want to make an offer. We see it right away.", art:"tour"}
       ],
       eyebrow:"Your Home Search", title:"Property Review", preparedFor:"Prepared for {name}",
       modeReview:"Property Review", modeTour:"Tour Day",
@@ -398,17 +398,17 @@
     es: {
       howBtn:"Cómo funciona",
       propTabReview:"1. Revisar", propTabTour:"2. Recorrido",
-      tourLockedHint:"La pestaña de Recorrido se abre cuando toques \"Sigue interesándome\" en esta casa.",
-      tourTabIntro:"Úsala mientras recorres la casa. Toca un número en cada línea, agrega notas y dinos si querrías hacer una oferta.",
+      tourLockedHint:"La pestaña de Recorrido se abre después de que toques \"Sigue interesándome\" en esta casa.",
+      tourTabIntro:"Úsala cuando visites la casa. En cada línea, toca un número del 1 (malo) al 5 (excelente). Agrega notas y dinos si quieres hacer una oferta.",
       wtClose:"Cerrar", wtNext:"Siguiente", wtBack:"Atrás", wtDone:"Entendido", wtSkip:"Saltar",
-      wtBackTitle:"Bienvenido de nuevo, {name}", wtBackBody:"¿Quieres un repaso rápido de cómo funciona el portal, o ya estás listo?",
+      wtBackTitle:"Bienvenido de nuevo, {name}", wtBackBody:"¿Quieres un recordatorio rápido de cómo funciona, o ya estás listo?",
       wtShowAgain:"Muéstrame otra vez", wtAllSet:"Ya estoy listo",
       wtStep:"Paso {n} de {total}",
       wt:[
-        {t:"Bienvenido a tu portal de casas", b:"Aquí revisas las casas que escogimos para ti y nos dices lo que piensas. Toma como un minuto aprenderlo.", art:"welcome"},
-        {t:"Revísala", b:"Abre los documentos, mira la ubicación en el mapa y lee las notas. Desliza las barras cuando termines cada una para que sepamos en qué vas.", art:"review"},
-        {t:"Dinos si quieres verla", b:"Toca \"Sigue interesándome\" en las casas que quieres recorrer, o \"Descartar\" si no es para ti. Las casas descartadas desaparecen, sin problema. ¿Tienes una pregunta? Hazla directamente en esa casa.", art:"decide"},
-        {t:"Califícala mientras la recorres", b:"Las casas que quieres ver abren una pestaña de Recorrido. El día del recorrido, ábrela y califica la casa del 1 al 5, agrega notas y dinos si querrías ofertar. Lo vemos al instante.", art:"tour"}
+        {t:"Bienvenido a tu portal de casas", b:"Aquí ves las casas que escogimos para ti y nos dices qué piensas. Solo toma un minuto aprender.", art:"welcome"},
+        {t:"Mira la casa", b:"Abre los documentos, mira dónde queda la casa en el mapa y lee las notas. Cuando termines con cada una, desliza la barra para que sepamos.", art:"review"},
+        {t:"Dinos qué piensas", b:"Toca \"Sigue interesándome\" si quieres visitar la casa. Toca \"Descartar\" si no la quieres. Las casas que descartas se quitan de tu lista. ¿Tienes una pregunta sobre una casa? Toca el botón de pregunta en esa casa y escríbela. Te vamos a contestar.", art:"decide"},
+        {t:"Califica la casa cuando la visites", b:"Cuando escoges una casa, se abre la pestaña \"2. Recorrido\" para ella. El día del recorrido, tócala y ponle una calificación del 1 al 5 a cada cosa de la lista. Agrega notas y dinos si quieres hacer una oferta. Lo vemos al instante.", art:"tour"}
       ],
       eyebrow:"Tu Búsqueda de Casa", title:"Revisión de Propiedades", preparedFor:"Preparado para {name}",
       modeReview:"Revisión de Propiedades", modeTour:"Día del Recorrido",
@@ -1049,8 +1049,8 @@
     var lang = STATE.lang === 'es';
     var yes = lang ? 'Sigue interesándome' : 'Still want to see it';
     var pass = lang ? 'Descartar' : 'Pass';
-    if (kind === 'welcome') return '<div class="wt-art"><div class="row"><span class="wt-pill navy">1. '+(lang?'Revisar':'Review')+'</span><span class="wt-pill dim">&#128274; 2. '+(lang?'Recorrido':'Tour')+'</span></div><div style="color:var(--ink-faint)">'+(lang?'Dos pasos por casa':'Two steps for every home')+'</div></div>';
-    if (kind === 'review') return '<div class="wt-art"><div class="row">&#128196; <b>'+(lang?'Documentos':'Documents')+'</b></div><div class="row">&#128205; <b>'+(lang?'Ubicación en el mapa':'Location on the map')+'</b></div><div class="row"><span class="wt-pill good" style="flex:1; text-align:center">&#10003; '+(lang?'Documentos revisados':'Documents reviewed')+'</span></div></div>';
+    if (kind === 'welcome') return '<div class="wt-art"><div class="row"><span class="wt-pill navy">1. '+(lang?'Revisar':'Review')+'</span><span class="wt-pill dim">&#128274; 2. '+(lang?'Recorrido':'Tour')+'</span></div><div style="color:var(--ink-faint)">'+(lang?'Cada casa tiene 2 pasos: mirarla y luego visitarla':'Every home has 2 steps: look at it, then visit it')+'</div></div>';
+    if (kind === 'review') return '<div class="wt-art"><div class="row">&#128196; <b>'+(lang?'Documentos':'Documents')+'</b></div><div class="row">&#128205; <b>'+(lang?'Dónde queda, en el mapa':'Where it is, on the map')+'</b></div><div class="row"><span class="wt-pill good" style="flex:1; text-align:center">&#10003; '+(lang?'Documentos revisados':'Documents reviewed')+'</span></div></div>';
     if (kind === 'decide') return '<div class="wt-art"><div class="row"><span class="wt-pill" style="flex:1; text-align:center">'+pass+'</span><span class="wt-pill good" style="flex:1; text-align:center">'+yes+'</span></div></div>';
     return '<div class="wt-art"><div class="row"><span class="wt-pill">1. '+(lang?'Revisar':'Review')+'</span><span class="wt-pill navy">2. '+(lang?'Recorrido':'Tour')+'</span></div><div class="row" style="justify-content:space-between"><span>'+(lang?'Ubicación':'Location')+'</span><span>&#9733;&#9733;&#9733;&#9733;&#9734;</span></div><div class="row" style="justify-content:space-between"><span>'+(lang?'Distribución':'Layout')+'</span><span>&#9733;&#9733;&#9733;&#9734;&#9734;</span></div></div>';
   }
