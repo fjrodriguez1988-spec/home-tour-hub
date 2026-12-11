@@ -286,7 +286,7 @@
   function renderAdminZone(el){
     if (!el) return;
     if (ADMIN_UNLOCKED){
-      el.innerHTML = '<div class="admin-banner">Admin view — passed properties showing<button type="button" id="adminLock">Exit</button></div>';
+      el.innerHTML = '<div class="admin-banner">Admin view: passed homes show. Open one and tap the button to add it back.<button type="button" id="adminLock">Exit</button></div>';
       el.querySelector('#adminLock').addEventListener('click', function(){
         try { sessionStorage.removeItem('hthAdminUnlocked'); } catch(e){}
         ADMIN_UNLOCKED = false;
@@ -565,7 +565,8 @@
   function setStatus(p, status){
     p.status = (p.status === status) ? "pending" : status;
     render();
-    postAction('submitSetStatus', { token: STATE.token, propId: p.propId, status: p.status }, function(){
+    postAction('submitSetStatus', { token: STATE.token, propId: p.propId, status: p.status, isAdmin: ADMIN_UNLOCKED }, function(){
+      if (ADMIN_UNLOCKED) return;
       if (p.status === "interested") showToast(tr('interestedToast', {address:p.address}));
       if (p.status === "passed") showToast(tr('passedToast', {address:p.address}));
     });
@@ -674,6 +675,7 @@
           '<h2>'+p.address+'</h2>' +
           '<div class="addr-sub">'+p.cityLine+' &middot; '+money(p.price)+'</div>' +
           '<div class="cleared-note">'+tr('clearedNote')+'</div>' +
+          (ADMIN_UNLOCKED ? '<button type="button" class="maps-link" id="addBackBtn">Add this home back to the client\'s list (team only)</button>' : '') +
         '</div>'
         :
         '<div class="photo">' +
@@ -775,6 +777,8 @@
       p.reviewNotes = e.target.value;
       postAction('submitSetNotes', { token: STATE.token, propId: p.propId, notes: p.reviewNotes });
     });
+    var addBack = root.querySelector('#addBackBtn');
+    if (addBack) addBack.addEventListener('click', function(){ setStatus(p,'passed'); });
     root.querySelector('#passBtn').addEventListener('click', function(){ setStatus(p,'passed'); });
     root.querySelector('#yesBtn').addEventListener('click', function(){ setStatus(p,'interested'); });
     root.querySelector('#prevBtn').addEventListener('click', function(){
